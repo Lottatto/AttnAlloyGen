@@ -41,17 +41,27 @@ For generation alone install requirements.txt and run `python demo.py`. Use `pyt
 
 ## Scope and reproducibility
 
-The four iteration workbooks restore the cumulative preprocessing for the saved weights. No experimental batch is rescored. The generated pool is illustrative. This release does not reproduce the historical pool in Supplementary Fig. 24, Supplementary Table 5, or the five-trial comparison in Fig. 2g. See [REPRODUCTION.md](REPRODUCTION.md) for the distinction between archived inference and retraining.
+The four iteration workbooks restore the cumulative preprocessing for the saved weights. No experimental batch is rescored. The generated pool is illustrative. This release does not reproduce the historical pool in Supplementary Fig. 24, Supplementary Table 5, or the five-trial comparison in Fig. 2g.
+
+### Checks against the paper
+
+Using the supplied weights on CPU, the baseline reproduced 29 archived predictions (R² 0.809243, RMSE 1.492082 mm/yr, MAE 1.027086 mm/yr). All 145 deterministic predictions across five checkpoints agreed with Supplementary Fig. 23 within 0.00001 mm/yr. The maximum absolute differences for Fig. 3a and Fig. 3e were 4.97e-6 for 1,300 SHAP values and 4.99e-7 for 80 mean attention values.
+
+MC dropout depends on random masks. For Supplementary Fig. 23, 129 of 145 reported standard deviations fell within the empirical central 95% ranges across 50 seeds. The mean absolute difference at seed 42 was about 0.192 mm/yr. The source uncertainties were not reproduced exactly.
+
+Rescoring experimental records gave different predictions from Supplementary Table 5. The original candidate input vectors have not been verified. The demo does not rescore those batches.
 
 ## Method and limits
 
 - The predictor uses data/database_colab_text_new1.xlsx. After preprocessing, 134 rows from 42 papers before 2025 supply the fitted numerical scales. Category IDs use the full table to match the checkpoint. The remaining 29 rows come from eight papers dated 2025 or later.
-- The example reconstructs the CombinedNet input order, loads weights/model_cutoff2025.pth and compares with data/predictions.csv. See examples/archived_summary.csv for the original metrics. No fitting of network weights occurs in the demo.
+- The example reconstructs the CombinedNet input order, loads weights/model_cutoff2025.pth and compares with data/predictions.csv. No fitting of network weights occurs in the demo.
 - With seed 42 the generator loads weights/WAE_model_weights_pw.pth, samples the latent space and applies the original composition constraints. src/features.py computes descriptors and assigns six categorical fields using the closest pre-2025 composition by weighted Euclidean distance. These are assumed processing and testing conditions.
 - The workbook contains model outputs only. A zero after clipping does not establish zero corrosion. Inspect the raw value and flag before interpreting ranks. No physical experiment or full active-learning cycle is performed.
 - **Evaluation scope.** The historical hyperparameter search and early stopping used the later-year labels. Checkpoint agreement tests computational reproducibility only. The resulting metrics cannot be interpreted as an untouched test-set estimate.
 
 ## Optional training
+
+These commands are for experimentation. Previous CPU retraining with seed 119700 yielded CombinedNet R² 0.728273, below the archived 0.809243. WAE retraining also gave different weights. The original training trajectory has not been reproduced.
 
 Run from the project root. For a CPU comparison use a CPU build of PyTorch and set OMP_NUM_THREADS, OPENBLAS_NUM_THREADS and MKL_NUM_THREADS to 1 before starting Python.
 
@@ -60,7 +70,7 @@ python src/year_split_replay.py --cutoff 2025
 python src/train_wae.py --data data/database_colab_text_pw.xlsx --out results/pw/retrained.pth
 ```
 
-The first command replays the fixed hyperparameters, including historical early stopping, and writes results/year_split_results_2025/. The WAE command uses the pw workbook for 2,300 epochs and saves a new checkpoint and plots. Arial font warnings affect plot typography. The demo always uses the supplied weights. See [REPRODUCTION.md](REPRODUCTION.md) for discrepancies.
+The first command replays the fixed hyperparameters, including historical early stopping, and writes results/year_split_results_2025/. The WAE command uses the pw workbook for 2,300 epochs and saves a new checkpoint and plots. Arial font warnings affect plot typography. The demo always uses the supplied weights.
 
 The MIT license covers the code. Please cite the associated paper and identify the source revision when reporting comparisons.
 
@@ -120,4 +130,4 @@ Live mode requires the openai package, an externally set MOONSHOT_API_KEY and au
 - demo.py runs verification, generation and prediction. src/generator.py samples latent compositions. src/features.py computes descriptors and assigns conditions.
 - src/year_split_replay.py defines CombinedNet and its optional training loop. src/train_wae.py trains the generator.
 - data/database_colab_text_new1.xlsx supplies CombinedNet and active learning. data/database_colab_text_pw.xlsx supplies the Transformer and optional WAE training.
-- data/predictions.csv contains the archived benchmark. data/iterations/ contains the four cumulative update inputs. examples/ contains reference outputs only.
+- data/predictions.csv contains the archived benchmark. data/iterations/ contains the four cumulative update inputs. examples/ contains the three reference tables required by verify_demo.py.
