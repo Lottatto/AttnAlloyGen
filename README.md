@@ -6,7 +6,15 @@ This standalone v1.0.2 package checks the archived 2025 temporal split predictio
 
 ## Install
 
-Use Python 3.12. From the folder containing this README, create an isolated environment.
+Use Python 3.12. Clone the repository or download and extract the source archive. Open a terminal in the folder containing this README. Enter the code directory once before installing dependencies.
+
+```bash
+cd AttnAlloyGen-v1.0.2
+```
+
+Run all remaining commands from this directory, which contains `run_demo.py` and `requirements-analysis.txt`. All paths in the file guide are relative to it. If you open a new terminal, return to this directory and reactivate the environment.
+
+Create an isolated environment.
 
 ```bash
 python -m venv .venv
@@ -63,7 +71,7 @@ Rescoring experimental records gave different predictions from Supplementary Tab
 
 These commands are for experimentation. Previous CPU retraining with seed 119700 yielded CombinedNet R² 0.728273, below the archived 0.809243. WAE retraining also gave different weights. The original training trajectory has not been reproduced.
 
-Run from the project root. For a CPU comparison use a CPU build of PyTorch and set OMP_NUM_THREADS, OPENBLAS_NUM_THREADS and MKL_NUM_THREADS to 1 before starting Python.
+Run from the code directory. For a CPU comparison use a CPU build of PyTorch and set OMP_NUM_THREADS, OPENBLAS_NUM_THREADS and MKL_NUM_THREADS to 1 before starting Python.
 
 ```bash
 python src/year_split_replay.py --cutoff 2025
@@ -76,7 +84,7 @@ The MIT license covers the code. Please cite the associated paper and identify t
 
 ## Analysis workflows
 
-Run commands from the project root. Each command writes under results/ and replaces earlier outputs with the same names. Use only trusted checkpoint and pickle files. The supplied preprocessor objects are from Model/year_split_results_2025 at the linked revision. No training is necessary for the figure checks.
+Run commands from the code directory. Each command writes under results/ and replaces earlier outputs with the same names. Use only trusted checkpoint and pickle files. The supplied preprocessor objects are from Model/year_split_results_2025 at the linked revision. No training is necessary for the figure checks.
 
 ### Figure 3a and 3e
 
@@ -98,7 +106,7 @@ python analysis/check_figures.py "path/to/Source data.xlsx"
 
 ### Active learning — archived weights (recommended)
 
-Run from the root. No training is needed.
+Run from the code directory. No training is needed.
 
 ```bash
 python analysis/replay_weights.py
