@@ -1,0 +1,4 @@
+DOI,Alloy composition,Corrosion Rate (mm/y),Test method
+example/A,Mg-1Al,0.42,pw
+example/B,Mg-2Zn,0.53,pw
+example/A,Mg-2Al,0.38,pw

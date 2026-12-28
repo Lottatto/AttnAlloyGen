@@ -1,0 +1,14 @@
+Feature,Display,Mean_Abs_SHAP
+VEC mean,VEC,1.0831644302211663
+Density,ρ,0.5008414545913087
+Average Surface Energy,γ,0.4618695898465188
+Average Boiling Point,Tb,0.42830401004596375
+Average Melting Point,Tm,0.40658302826118664
+Average IE Difference from Mg,IE/Mg,0.3830959070127056
+Average Ionization Energy,IE,0.2753151312254001
+Atomic weight mean,AWM,0.22781914298069608
+Average Work Function,WF,0.17036764757923223
+Average Adsorption Energy,Eads,0.15658481171535463
+Electronegativity local mismatch,ΔEN,0.13782559640360906
+Average Fermi Energy,EF,0.10866993903154443
+Average Atomic Radius,R,0.0530732499360973
